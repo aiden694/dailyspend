@@ -1,0 +1,24 @@
+// Version: 1.0.0
+type Category__116459539 =
+  {#Entertainment; #Food; #Other; #Transport; #Utilities};
+type ExpenseId__448657683 = Nat;
+type Expense__809941540 =
+  {
+    amount : Int;
+    category : Category__116459539;
+    date : Text;
+    description : Text;
+    id : ExpenseId__448657683;
+    userId : Principal
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+actor {
+  stable expenses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Expense__809941540]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextExpenseId : Nat
+};

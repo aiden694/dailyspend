@@ -1,0 +1,19 @@
+{
+  "overview": "A daily expense tracker that lets you log, categorize, filter, and summarize your spending. Log in securely, add expenses with amount, category, date, and notes, and get a clear breakdown of where your money goes.",
+  "features": [
+    "Login via Internet Identity",
+    "Add expenses with amount, category, date, and description",
+    "Edit and delete existing expenses",
+    "Filter by date range and category",
+    "Spending summary with category breakdown and daily average"
+  ],
+  "category": "productivity",
+  "tags": [
+    "expense-tracker",
+    "budgeting",
+    "personal-finance",
+    "productivity",
+    "daily-tracking"
+  ],
+  "last_updated": "2026-05-07T04:25:47.449Z"
+}

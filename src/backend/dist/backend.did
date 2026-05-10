@@ -1,0 +1,59 @@
+type UpdateExpenseArgs = 
+ record {
+   amount: int;
+   category: Category;
+   date: text;
+   description: text;
+   id: ExpenseId;
+ };
+type ExpenseSummary = 
+ record {
+   byCategory: vec CategorySummary;
+   dailyAverage: int;
+   expenseCount: nat;
+   totalAmount: int;
+ };
+type ExpenseId = nat;
+type ExpenseFilter = 
+ record {
+   category: opt Category;
+   endDate: opt text;
+   startDate: opt text;
+ };
+type Expense = 
+ record {
+   amount: int;
+   category: Category;
+   date: text;
+   description: text;
+   id: ExpenseId;
+   userId: principal;
+ };
+type CreateExpenseArgs = 
+ record {
+   amount: int;
+   category: Category;
+   date: text;
+   description: text;
+ };
+type CategorySummary = 
+ record {
+   category: Category;
+   count: nat;
+   total: int;
+ };
+type Category = 
+ variant {
+   Entertainment;
+   Food;
+   Other;
+   Transport;
+   Utilities;
+ };
+service : {
+  createExpense: (args: CreateExpenseArgs) -> (Expense);
+  deleteExpense: (id: ExpenseId) -> (bool);
+  getExpenseSummary: (filter: ExpenseFilter) -> (ExpenseSummary) query;
+  getExpenses: (filter: ExpenseFilter) -> (vec Expense) query;
+  updateExpense: (args: UpdateExpenseArgs) -> (bool);
+}
